@@ -1,0 +1,11 @@
+peopleinside-festive:
+  forum:
+    panelTitle: Effects and animations
+    close: Close
+    toggleTitle: Effects and animations options
+    stopSnow: Stop the snow
+    stopFf: Stop the fireflies
+    stopEmoji: Stop emoji animation (title and garlands)
+    stopLogo: Stop the animation on the site logo
+    snowAria: "Snow: turn on or off"
+    ffAria: "Magic fireflies: turn on or off"
