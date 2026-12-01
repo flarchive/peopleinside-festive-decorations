@@ -1,0 +1,11 @@
+peopleinside-festive:
+  forum:
+    panelTitle: Effetti e animazioni
+    close: Chiudi
+    toggleTitle: Opzioni effetti e animazioni
+    stopSnow: Interrompi la neve
+    stopFf: Interrompi le lucciole
+    stopEmoji: Ferma l’animazione delle emoticon (titolo e festoni)
+    stopLogo: Ferma l’animazione sul logo del sito
+    snowAria: "Neve: attiva o disattiva"
+    ffAria: "Lucciole magiche: attiva o disattiva"
