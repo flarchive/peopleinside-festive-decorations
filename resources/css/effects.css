@@ -1,0 +1,90 @@
+.dfest-canvas,#snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999;}
+#magicToggle {
+    position: fixed;
+    bottom: 0;
+    left: 80px;
+    padding: 5px 8px;
+    font-size: 10px;
+    background: rgba(255,255,255,0.35);
+    color: #000;
+    border: 1px solid rgba(0,0,0,0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: auto;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    line-height: normal;
+}
+
+#magicContainer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+    filter: none !important;
+}
+
+.firefly {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 5s infinite ease-in-out;
+    filter: drop-shadow(0 0 4px currentColor);
+    mix-blend-mode: normal !important;
+}
+
+@keyframes float {
+    0%   { opacity: 0; transform: translate(0,0); }
+    10%  { opacity: 1; }
+    50%  { opacity: 0.7; transform: translate(-15px,10px); }
+    70%  { opacity: 0.4; transform: translate(-30px,-10px); }
+    100% { opacity: 0; transform: translate(0,0); }
+}
+
+.firefly.firefly--frame {
+    animation-name: dfest-ff-perch;
+    animation-duration: 5s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+}
+
+@keyframes dfest-ff-perch {
+    0%   { opacity: 0; transform: translate(var(--df-dx, 0px), var(--df-dy, 0px)) scale(0.5); }
+    18%  { opacity: 0.95; transform: translate(0px, 0px) scale(1); }
+    36%  { opacity: 1; transform: translate(var(--df-hx, 1px), var(--df-hy, -1px)) scale(1.1); }
+    56%  { opacity: 0.7; transform: translate(calc(var(--df-hx, 1px) * -1), calc(var(--df-hy, -1px) * 0.5)) scale(0.95); }
+    74%  { opacity: 1; transform: translate(0px, 0px) scale(1.06); }
+    100% { opacity: 0; transform: translate(var(--df-ox, 0px), var(--df-oy, 0px)) scale(0.45); }
+}
+
+
+@keyframes attentionPulse {
+    0%   { box-shadow: 0 0 0 rgba(255,255,255,0); }
+    50%  { box-shadow: 0 0 10px rgba(255,255,255,0.8); }
+    100% { box-shadow: 0 0 0 rgba(255,255,255,0); }
+}
+
+#magicToggle.attention {
+    animation: attentionPulse 0.5s ease-in-out;
+}
+
+@keyframes idleGlow {
+    from { box-shadow: 0 0 0 rgba(255,255,255,0.4); }
+    to   { box-shadow: 0 0 8px rgba(255,255,255,0.6); }
+}
+
+@keyframes idleGlowFade {
+    from { box-shadow: 0 0 8px rgba(255,255,255,0.6); }
+    to   { box-shadow: 0 0 0 rgba(255,255,255,0); }
+}
+
+#magicToggle.idle {
+    animation: idleGlow 0.5s ease-out forwards;
+}
+
+#magicToggle.idle.fadeout {
+    animation: idleGlowFade 0.5s ease-in forwards;
+}
+
